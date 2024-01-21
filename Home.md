@@ -66,11 +66,15 @@ The following audience is intended:
 * Open source ROS 2 package maintainers who want to supply users with images to deploy their packages on PI4 or Jetson Nano
 
 The following knowledge is a prerequisite to getting started here - most professional ROS developers will have this experience
-* ROS 2 CLI (ros2 launch, ros2 run)
-* Colcon (ament_cmake, colcon CLI)
-* Rosdep tool (Writing a package.xml, using rosdep CLI)
-* Developing ROS software (Using rclcpp or rclpy)
 
+
+Assumptions:
+
+* You have an Ubuntu 22.04 OS to develop on
+* You understand the ROS 2 CLI (ros2 launch, ros2 run)
+* You have a basic understanding of colcon (ament_cmake, colcon CLI)
+* You have used the rosdep tool (Writing a package.xml, using rosdep CLI)
+* You develop ROS software (Using rclcpp or rclpy)
    
 # Timeline
 
