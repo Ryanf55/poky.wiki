@@ -53,6 +53,25 @@ More versions could be added later
 * Provide a process to enable CI to build images
   * Example [here](https://www.youtube.com/watch?v=CvLm5Ftv6XI&ab_channel=YoctoProject)
 
+# Audience
+
+The following audience is intended:
+
+* Developers who use ROS 2, but who are brand new to Yocto
+* Developers in companies who deploy ROS 2 at a small scale and want:
+  * Reproducible builds when deploying to customers
+  * Faster cross-compilation and flash to target hardware than docker+qemu provides
+* Smaller teams that do not have the resources like iRobot or time to try multiple cross-compile packages
+* Devops engineers who currently use Yocto and need to add ROS 2 to their project
+* Open source ROS 2 package maintainers who want to supply users with images to deploy their packages on PI4 or Jetson Nano
+
+The following knowledge is a prerequisite to getting started here - most professional ROS developers will have this experience
+* ROS 2 CLI (ros2 launch, ros2 run)
+* Colcon (ament_cmake, colcon CLI)
+* Rosdep tool (Writing a package.xml, using rosdep CLI)
+* Developing ROS software (Using rclcpp or rclpy)
+
+   
 # Timeline
 
 TBD
