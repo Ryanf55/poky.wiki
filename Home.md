@@ -34,6 +34,16 @@ More versions could be added later
 
 [kas](https://kas.readthedocs.io/en/latest/intro.html) is a setup tool for bitbake based projects. Perhaps this could be used instead of a template repostory?
 
+# Why Yocto and ROS?
+
+* Cross Compilation is hard
+  * [ros-tooling/cross-compile](https://github.com/ros-tooling/cross_compile) is now archived
+  * [Conan support](https://discourse.ros.org/t/ros-2-conan-integration/20846) for ROS 2 doesn't appear to support conan2
+  * There aren't good tutorials for PI4 as seen [here](https://forums.raspberrypi.com/viewtopic.php?t=309493)
+* Yocto supports reproducible builds
+  * On Linux, the only Tier 1 support is for Ubuntu 22, which does not guarantee reproducibility
+* Bazel is viewed as [too much effort for the ROS community](https://discourse.ros.org/t/adding-bazel-as-an-official-alternative-build-system-for-ros2-iron/28476)
+
 # Goals
 
 * Enable ROS 2 users, who aren't that familiar with Yocto, to get started easily creating their own images.
