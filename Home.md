@@ -1,0 +1,54 @@
+
+# Welcome
+
+Welcome to the poky wiki!
+
+Well, sort of poky.
+
+The purpose of this repository is to provide a template for ROS 2 users to get started using yocto.
+It was forked from poky to be kept up-to-date easier.
+
+# Purpose
+
+* Create a minimum template repository to demonstrate using the following together:
+* [Yocto](https://docs.yoctoproject.org/4.0.15/)
+* [ROS 2](https://docs.ros.org/en/humble/index.html)
+* [meta-ros](https://github.com/ros/meta-ros)
+* [meta-raspberrypi](https://github.com/agherzan/meta-raspberrypi) or [meta-tegra](https://github.com/OE4T/meta-tegra)
+
+# Versions Selected
+
+Because this is a community supported project, keeping up to date with the latest nightly builds of every repository is not possible. Therefore, a single LTS will be supported. Release timelines are linked as needed.
+
+| Tool | Version Selected | Release Date | EOL Date |
+| - | - | - | - |
+| [Yocto](https://wiki.yoctoproject.org/wiki/Releases) | Kirkstone |  May 2022 | April 2026 |
+| [ROS 2](https://www.ros.org/reps/rep-2000.html) | humble | May 2022 | May 2027 |
+| [meta-ros](https://github.com/ros/meta-ros?tab=readme-ov-file#supported-combinations) | kirkstone | N/A | N/A |
+| [meta-raspberrypi](https://github.com/agherzan/meta-raspberrypi) | kirkstone | N/A | N/A |
+| [meta-tegra](https://github.com/OE4T/meta-tegra) | TBD `kirkstone` or `kirkstone-l4t-r32.7.x` | N/A | N/A |
+
+More versions could be added later
+
+# Why use a template repository when you could use kas?
+
+[kas](https://kas.readthedocs.io/en/latest/intro.html) is a setup tool for bitbake based projects. Perhaps this could be used instead of a template repostory?
+
+# Goals
+
+* Enable ROS 2 users, who aren't that familiar with Yocto, to get started easily creating their own images.
+* Demonstrate how to add ROS 2, a BSP, and a simple ROS 2 application (node+launch) into a single image
+* Demonstrate how to cross compile for either Raspberry Pi 4 or Jetson Nano
+* Provide an alternative for cross-compilation of ROS 2 that does not rely on docker qemu (SLOW), cross-compile (archived), or conan (not supported by ROS build system)
+* Provide a process to enable CI to build images
+  * Example [here](https://www.youtube.com/watch?v=CvLm5Ftv6XI&ab_channel=YoctoProject)
+
+# Timeline
+
+TBD
+
+# Where will this be used?
+
+The ArduPilot developer team members want an easy way to deploy [terrain-navigation](https://github.com/ethz-asl/terrain-navigation/tree/ros2) on a Raspberry Pi. 
+
+
