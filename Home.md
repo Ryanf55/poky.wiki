@@ -84,4 +84,10 @@ TBD
 
 The ArduPilot developer team members want an easy way to deploy [terrain-navigation](https://github.com/ethz-asl/terrain-navigation/tree/ros2) on a Raspberry Pi. 
 
+# Contributing
+
+* If you can't figure out how to use something or want to discuss something, use the "Discussions" tab.
+* If you find an issue or have a feature request, file it in the "Issues" section.
+* If you would like to contribute, PR's are welcome. DCO sign off is required for all commits
+
 
