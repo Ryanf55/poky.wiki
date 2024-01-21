@@ -28,7 +28,7 @@ Because this is a community supported project, keeping up to date with the lates
 | [meta-raspberrypi](https://github.com/agherzan/meta-raspberrypi) | kirkstone | N/A | N/A |
 | [meta-tegra](https://github.com/OE4T/meta-tegra) | TBD `kirkstone` or `kirkstone-l4t-r32.7.x` | N/A | N/A |
 
-More versions could be added later
+More versions could be added later. For now, check out the `kirkstone-humble` branch here.
 
 # Why use a template repository when you could use kas?
 
