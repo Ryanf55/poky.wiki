@@ -11,10 +11,10 @@ It was forked from poky to be kept up-to-date easier.
 # Purpose
 
 * Create a minimum template repository to demonstrate using the following together:
-* [Yocto](https://docs.yoctoproject.org/4.0.15/)
-* [ROS 2](https://docs.ros.org/en/humble/index.html)
-* [meta-ros](https://github.com/ros/meta-ros)
-* [meta-raspberrypi](https://github.com/agherzan/meta-raspberrypi) or [meta-tegra](https://github.com/OE4T/meta-tegra)
+  * [Yocto](https://docs.yoctoproject.org/4.0.15/)
+  * [ROS 2](https://docs.ros.org/en/humble/index.html)
+  * [meta-ros](https://github.com/ros/meta-ros)
+  * [meta-raspberrypi](https://github.com/agherzan/meta-raspberrypi) or [meta-tegra](https://github.com/OE4T/meta-tegra)
 
 # Versions Selected
 
