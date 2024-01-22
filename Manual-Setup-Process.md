@@ -21,3 +21,5 @@ The following instructions are what was followed to generate the template reposi
    ERROR: Layer ros2-layer is not compatible with the core layer which only supports these series: kirkstone (layer is compatible with ${ROS_OE_RELEASE_SERIES})
    ERROR: Parse failure with the specified layer added, exiting.
    ```
+
+1. TODO switch to using MCF: https://gist.github.com/robwoolley/e16f60e6e8483e7ea36f7616197bab11#file-build-ros-image-world-txt-L17
