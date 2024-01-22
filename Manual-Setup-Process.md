@@ -1,4 +1,9 @@
-# Poky build process with meta-ros
+# Manual Setup Process
+
+The following instructions are what was followed to generate the template repository.
+
+## Poky build process with meta-ros
+
 
 1. Follow the [yocto project quick build](https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html#welcome)
    * Leave the machine as `core-image-sato`
