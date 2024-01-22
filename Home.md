@@ -90,4 +90,8 @@ The ArduPilot developer team members want an easy way to deploy [terrain-navigat
 * If you find an issue or have a feature request, file it in the "Issues" section.
 * If you would like to contribute, PR's are welcome. DCO sign off is required for all commits
 
+# License
+
+Everything added under this repository will follow the MIT license. Certain components in poky or dependencies have alternative licenses. You can always examine what's included per [this tutorial](https://docs.yoctoproject.org/dev-manual/licenses.html#maintaining-open-source-license-compliance-during-your-product-s-lifecycle).
+
 
