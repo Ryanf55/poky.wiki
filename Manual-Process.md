@@ -1,0 +1,18 @@
+# Poky build process with meta-ros
+
+1. Follow the [yocto project quick build](https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html#welcome)
+   * Leave the machine as `core-image-sato`
+1. Clone meta-ros in the `poky` dir
+1. In [building for specific hardware](https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html#customizing-your-build-for-specific-hardware), you might think to do the following:
+   ```bash
+   ryan@B650-970:~/Dev/yocto_ws/poky/build$ bitbake-layers add-layer ../meta-ros 
+   NOTE: Starting bitbake server...
+   Specified layer directory /home/ryan/Dev/yocto_ws/poky/meta-ros doesn't contain a conf/layer.conf file
+   ```
+   * Because meta-ros has subfolders, you need to instead use the following
+   ```bash
+   ryan@B650-970:~/Dev/yocto_ws/poky/build$ bitbake-layers add-layer ../meta-ros/meta-ros2
+   NOTE: Starting bitbake server...
+   ERROR: Layer ros2-layer is not compatible with the core layer which only supports these series: kirkstone (layer is compatible with ${ROS_OE_RELEASE_SERIES})
+   ERROR: Parse failure with the specified layer added, exiting.
+   ```
