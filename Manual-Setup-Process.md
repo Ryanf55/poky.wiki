@@ -7,7 +7,7 @@ The following instructions are what was followed to generate the template reposi
 
 1. Follow the [yocto project quick build](https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html#welcome)
    * Leave the machine as `core-image-sato`
-1. Clone meta-ros in the `poky` dir
+1. Clone meta-ros in the `poky` dir using the `kirkstone` branch
 1. In [building for specific hardware](https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html#customizing-your-build-for-specific-hardware), you might think to do the following:
    ```bash
    ryan@B650-970:~/Dev/yocto_ws/poky/build$ bitbake-layers add-layer ../meta-ros 
