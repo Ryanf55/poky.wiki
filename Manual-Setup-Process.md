@@ -36,3 +36,4 @@ Before flashing your RP4 with your ROS image, let's run it locally to make sure 
    ```bash
    >>> runqemu - INFO - Setting up tap interface under sudo
    ```
+3. Next, you are prompted to log into the qemu account. The username is `TBD` and password is `TBD` [TODO add reference to docs]
