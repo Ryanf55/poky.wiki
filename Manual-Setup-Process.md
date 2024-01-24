@@ -23,4 +23,13 @@ The following instructions are what was followed to generate the template reposi
    ```
 
 1. TODO switch to using MCF: https://gist.github.com/robwoolley/e16f60e6e8483e7ea36f7616197bab11#file-build-ros-image-world-txt-L17
-1. When first running image, it prompts for sudo: https://stackoverflow.com/questions/70802030/sudo-password-asked-when-running-yocto-image-for-the-first-time-only. This is expected and only needed once.
+
+## Running the ROS image locally
+
+Before flashing your RP4 with your ROS image, let's run it locally to make sure it works and test a few things out.
+1. First, if it's a new terminal, make sure to source the workspace, and then run the image.
+   ```bash
+   cd yocto_ws/poky
+   source oe-init-build-env
+   runqemu qemux86-64 ros-image-core-humble
+1. When first running the image, it [prompts for sudo](https://stackoverflow.com/questions/70802030/sudo-password-asked-when-running-yocto-image-for-the-first-time-only). This is expected and only needed once.
