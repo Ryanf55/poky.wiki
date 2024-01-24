@@ -33,3 +33,6 @@ Before flashing your RP4 with your ROS image, let's run it locally to make sure 
    source oe-init-build-env
    runqemu qemux86-64 ros-image-core-humble
 1. When first running the image, it [prompts for sudo](https://stackoverflow.com/questions/70802030/sudo-password-asked-when-running-yocto-image-for-the-first-time-only). This is expected and only needed once.
+   ```bash
+   >>> runqemu - INFO - Setting up tap interface under sudo
+   ```
