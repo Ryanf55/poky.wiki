@@ -23,3 +23,4 @@ The following instructions are what was followed to generate the template reposi
    ```
 
 1. TODO switch to using MCF: https://gist.github.com/robwoolley/e16f60e6e8483e7ea36f7616197bab11#file-build-ros-image-world-txt-L17
+1. When first running image, it prompts for sudo: https://stackoverflow.com/questions/70802030/sudo-password-asked-when-running-yocto-image-for-the-first-time-only. This is expected and only needed once.
