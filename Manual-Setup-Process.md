@@ -1,32 +1,90 @@
 # Manual Setup Process
 
-The following instructions are what was followed to generate the template repository.
+The following instructions are detailed steps, all done manually. All terminal instructions are prefixed by `$`.
+It's assumed you will be starting in a fresh workspace at `~/yocto_ws/`, but this location does not matter as long as it's the same for the whole tutorial.
 
 ## Poky build process with meta-ros
 
+1. Read the [yocto project quick build](https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html#welcome)
+   * This tutorial will be used as a reference, and you can always try it first without issue. Just make sure to use the `kirkstone` branch.
+   * Don't add the `meta-altera`, we will add other layers for ROS instead.
+1. Instead of cloning meta-ros directly with `git` and creating our own branch, we will use `vcs`, which is commonly used in the ROS community for managing cloning multiple repositories.
 
-1. Follow the [yocto project quick build](https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html#welcome)
-   * Leave the machine as `core-image-sato`
-1. Clone meta-ros in the `poky` dir using the `kirkstone` branch
-1. In [building for specific hardware](https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html#customizing-your-build-for-specific-hardware), you might think to do the following:
+   * In your yocto workspace, create `ros-image-core.repos` file with the following:
+     * `$ cd ~/yocto_ws`
+     * `$ touch ros-image-core.repos`
+      ```yaml
+      repositories:
+        poky:
+          type: git
+          url: git://git.yoctoproject.org/poky
+          version: kirkstone
+        meta-openembedded:
+          type: git
+          url: https://git.openembedded.org/meta-openembedded
+          version: kirkstone
+        meta-ros:
+          type: git
+          url: https://github.com/ros/meta-ros.git
+          # TODO switch to kirkstone once kirkstone-next is merged
+          version: kirkstone-next
+      ```
+   * Import the sources with vcs:
+     ```bash
+     $ vcs import --input ros-image-core.repos
+     ```
+     If you already followed the poky quick-build, vcs will just skip cloning poky automatically.
+   * You can now see all repos are cloned:
+      ```bash
+      $ ls
+      >>> meta-openembedded  meta-ros  poky  ros-image-core.repos
+      ```
+1. While the poky tutorial clones `meta-ros` inside the `poky` directory, the above repos file clones `poky` next to `meta-ros` at the same level. This is called an "out of tree" build, which separates the repositories better.
+1. In [building for specific hardware](https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html#customizing-your-build-for-specific-hardware), we can now [source the open-embedded build environment initialization script](https://docs.yoctoproject.org/ref-manual/structure.html#oe-init-build-env) and [add layers](https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html#customizing-your-build-for-specific-hardware). Again, since the sources are cloned, the paths to the layers are slightly different than in the tutorial.
    ```bash
-   ryan@B650-970:~/Dev/yocto_ws/poky/build$ bitbake-layers add-layer ../meta-ros 
-   NOTE: Starting bitbake server...
-   Specified layer directory /home/ryan/Dev/yocto_ws/poky/meta-ros doesn't contain a conf/layer.conf file
+   # Add all the layers
+   bitbake-layers add-layer ../../meta-openembedded/meta-oe/
+   bitbake-layers add-layer ../../meta-openembedded/meta-python/
+   bitbake-layers add-layer ../../meta-ros/meta-ros-common/
+   bitbake-layers add-layer ../../meta-ros/meta-ros2
+   bitbake-layers add-layer ../../meta-ros/meta-ros2-humble
    ```
-   * Because meta-ros has subfolders, you need to instead use the following
+
+1. Finally, you are ready to build! It may take quite a while.
    ```bash
-   ryan@B650-970:~/Dev/yocto_ws/poky/build$ bitbake-layers add-layer ../meta-ros/meta-ros2
-   NOTE: Starting bitbake server...
-   ERROR: Layer ros2-layer is not compatible with the core layer which only supports these series: kirkstone (layer is compatible with ${ROS_OE_RELEASE_SERIES})
-   ERROR: Parse failure with the specified layer added, exiting.
+   bitbake ros-image-core
    ```
+
+### TLDR
+
+Create the `ros-image-core.repos` per above, then dump this in terminal.
+```bash
+vcs import --input ros-image-core.repos
+cd poky
+source oe-init-build-env
+bitbake-layers add-layer ../../meta-openembedded/meta-oe/
+bitbake-layers add-layer ../../meta-openembedded/meta-python/
+bitbake-layers add-layer ../../meta-ros/meta-ros-common/
+bitbake-layers add-layer ../../meta-ros/meta-ros2
+bitbake-layers add-layer ../../meta-ros/meta-ros2-humble
+bitbake ros-image-core
+```
+
+## Running meta-ros with the qemu simulator locally
+
+
+
+```bash
+runqemu qemux86-64 ros-image-core-humble
+```
+    
 
 1. TODO switch to using MCF: https://gist.github.com/robwoolley/e16f60e6e8483e7ea36f7616197bab11#file-build-ros-image-world-txt-L17
 
 ## Running the ROS image locally
 
-Before flashing your RP4 with your ROS image, let's run it locally to make sure it works and test a few things out.
+Let's run the image locally to make sure it works and demonstrate it's working.
+
 1. First, if it's a new terminal, make sure to source the workspace, and then run the image.
    ```bash
    cd yocto_ws/poky
